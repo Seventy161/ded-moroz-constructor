@@ -49,3 +49,6 @@ footer{color:#405c50;font-size:.9rem}
 a{color:var(--green)}
 @media(max-width:34rem){.planning button{flex:1 1 11rem}.planning button:first-child{flex-basis:100%}.props{columns:1}}
 .copy-field{display:block;width:100%;min-height:8rem;margin-top:.4rem;font:inherit}
+
+blockquote{white-space:pre-line}
+.stage details{margin-top:.55rem}

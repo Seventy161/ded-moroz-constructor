@@ -1,5 +1,5 @@
 import {buildPlan, clock, defaults, normalize, GIFT_ALERT, MAIN, LIMIT} from './model.js';
-import {materials} from './content.js';
+import {maps, repertoire, selectRiddles, winter, quizCue} from './repertoire.js';
 
 const byId = id => document.getElementById(id);
 const storageKey = 'ded-moroz-constructor:settings';
@@ -21,7 +21,8 @@ function node(tag, content, className) {
 function renderOptions() {
   byId('count').value = settings.count;
   byId('room').value = settings.room;
-  for (const id of ['parents','poems','phrases']) byId(id).checked = settings[id];
+  byId('riddleMode').value = settings.riddleMode;
+  for (const id of ['parents','poems','phrases','answers','rope','otters']) byId(id).checked = settings[id];
   byId('ages').replaceChildren(...settings.ages.map((age, index) => {
     const label = node('label', 'Возраст ребёнка '+(index+1));
     const input = node('select');
@@ -50,6 +51,7 @@ function stageCard(stage, tag, displayTime) {
       card.append(quote);
     }
   }
+  for (const key of stage.cards ?? []) card.append(materialCard(key, true));
   return card;
 }
 
@@ -61,6 +63,7 @@ function updatePlan() {
   plan = buildPlan(settings);
   byId('stages').replaceChildren(...plan.map(stage => stageCard(stage,'li',true)));
   byId('props').replaceChildren(...getProps().map(prop => node('li',prop)));
+  byId('materials').replaceChildren(...['winter','riddles',...Object.keys(repertoire)].map(key => materialCard(key, false)));
   try { localStorage.setItem(storageKey,JSON.stringify(settings)); } catch {}
 }
 
@@ -146,7 +149,9 @@ function showCurrent() {
 function setVisitView(active) {
   byId('live').hidden = !active;
   byId('options').querySelectorAll('input,select').forEach(input => {input.disabled = active;});
-  byId('planning').hidden = active;
+  for (const id of ['settings','stages','planning','reference','maps']) byId(id).hidden = active;
+  byId('script-heading').closest('section').hidden = active;
+  byId('props').closest('section').hidden = active;
 }
 
 byId('start').addEventListener('click', () => {
@@ -191,10 +196,47 @@ for (let count = 1; count <= 6; count++) byId('count').add(new Option(count,coun
 renderOptions();
 updatePlan();
 
-for (const [title, body] of materials) {
+function disclosure(title) {
   const details = node('details');
-  details.append(node('summary',title),node('p',body));
-  byId('materials').append(details);
+  details.append(node('summary',title));
+  return details;
+}
+
+function materialCard(key, inStage) {
+  if (key === 'winter' || key === 'riddles') {
+    const details = disclosure(key === 'winter' ? 'Загадка про зиму' : 'Загадки-обманки');
+    if (key === 'riddles') {
+      if (!inStage && settings.phrases) details.append(node('p','«'+quizCue+'»'));
+      details.append(node('p','Не предупреждать детей о подвохе.'));
+    }
+    const items = key === 'winter' ? [winter] : selectRiddles(settings.riddleMode);
+    const list = node('ol');
+    for (const [question, answer, decoy] of items) {
+      const row = node('li');
+      row.append(node('p',question));
+      if (settings.answers) row.append(node('p','Ответ: '+answer+'.'));
+      row.append(node('p','Обманка: '+decoy+'.'));
+      list.append(row);
+    }
+    details.append(list);
+    return details;
+  }
+  const [title, raw] = repertoire[key];
+  let body = settings.phrases || !inStage ? raw : raw.replace(/«[^»]+»[.]?/g,'').trim();
+  if (inStage && key === 'contest' && !settings.otters) {
+    body = body.split('Скороговорка про выдр используется')[0].trim();
+    if (settings.phrases) body += '\n\n«Теперь я понимаю, в кого у вас такие талантливые дети! Давайте поаплодируем нашим родителям!»';
+  }
+  if (inStage && key === 'gifts' && !settings.poems) body = body.replace('Дед Мороз слушает подготовленные стихотворения и вручает подарки.','Дед Мороз вручает подарки.');
+  const details = disclosure(title);
+  details.append(node('p',body));
+  return details;
+}
+
+for (const [title, body] of maps) {
+  const details = disclosure(title);
+  details.append(node('p',body));
+  byId('map-list').append(details);
 }
 
 if ('serviceWorker' in navigator) {

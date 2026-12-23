@@ -23,7 +23,13 @@
 <label>Размер помещения <select id="room"><option value="small">Тесное</option><option value="normal">Обычное</option><option value="large">Просторное</option></select></label>
 </div>
 <div class="fields ages" id="ages"></div>
+<div class="fields ages">
+<label>Режим загадок <select id="riddleMode"><option value="short">Короткий — 4 загадки</option><option value="medium">Средний — 8 загадок</option><option value="full">Полный — 13 загадок</option></select></label>
+</div>
 <div class="checks">
+<label><input id="rope" type="checkbox"> Морозная верёвочка при наличии времени</label>
+<label><input id="otters" type="checkbox"> Выдры в гетрах при наличии времени</label>
+<label><input id="answers" type="checkbox"> Показывать правильные ответы</label>
 <label><input id="parents" type="checkbox"> Родители участвуют</label>
 <label><input id="poems" type="checkbox"> Стихи подготовлены</label>
 <label><input id="phrases" type="checkbox"> Показывать фразы-переходы</label>
@@ -52,7 +58,8 @@
 <ol id="stages" class="stages"></ol>
 </section>
 <section class="panel"><h2>Реквизит</h2><ul id="props" class="props"></ul></section>
-<section class="panel" id="reference"><h2>Материалы для ведущих</h2><div id="materials"></div></section>
+<section class="panel" id="reference"><h2>Репертуар</h2><div id="materials"></div></section>
+<section class="panel" id="maps"><h2>Мнемонические карты</h2><div id="map-list"></div></section>
 <footer><span id="offline" role="status"></span> <a href="./README.md">Инструкция по установке</a></footer>
 </main>
 </body>

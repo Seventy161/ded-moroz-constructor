@@ -1,6 +1,6 @@
 const prefix = 'ded-moroz-constructor-';
-const cacheName = prefix + 'v1';
-const shell = ['./','./index.html','./style.css','./app.js','./model.js','./content.js',
+const cacheName = prefix + 'v2';
+const shell = ['./','./index.html','./style.css','./app.js','./model.js','./content.js','./repertoire.js',
   './manifest.webmanifest','./icon-192.png','./icon-512.png','./README.md'];
 const assets = new Set(shell.map(path => new URL(path,self.registration.scope).href));
 
