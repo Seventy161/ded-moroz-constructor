@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122e29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Конструктор визита Деда Мороза и Снегурочки</title>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="hero-art" aria-hidden="true">❄</span><h1>Конструктор визита<br>Деда Мороза и Снегурочки</h1><p>Домашнее поздравление за 15 минут</p></div></header>
+<main class="wrap">
+<section class="panel" id="settings">
+<h2>Семья и помещение</h2>
+<form id="options">
+<div class="fields">
+<label>Количество детей <select id="count"></select></label>
+<label>Размер помещения <select id="room"><option value="small">Тесное</option><option value="normal">Обычное</option><option value="large">Просторное</option></select></label>
+</div>
+<div class="fields ages" id="ages"></div>
+<div class="checks">
+<label><input id="parents" type="checkbox"> Родители участвуют</label>
+<label><input id="poems" type="checkbox"> Стихи подготовлены</label>
+<label><input id="phrases" type="checkbox"> Показывать фразы-переходы</label>
+</div>
+</form>
+</section>
+<section class="panel live" id="live" hidden aria-labelledby="live-heading">
+<h2 id="live-heading">Визит идёт</h2>
+<div class="clocks"><div><span>Прошло</span><strong id="elapsed">00:00</strong></div><div><span>До лимита</span><strong id="remaining">15:00</strong></div></div>
+<p id="alert" role="status"></p>
+<div id="current"></div>
+<div class="actions">
+<button type="button" id="next">Следующий этап</button>
+<button type="button" id="gifts-done" class="secondary" hidden>Подарки вручены</button>
+<button type="button" id="finish" class="secondary">Завершить визит</button>
+</div>
+</section>
+<section aria-labelledby="script-heading">
+<div class="section-title"><h2 id="script-heading">Сценарий</h2><span class="duration">13 мин + 2 мин резерв</span></div>
+<div class="actions planning" id="planning">
+<button type="button" id="start">Начать визит</button>
+<button type="button" class="secondary" id="copy">Скопировать сценарий</button>
+<button type="button" class="secondary" id="reset">Следующая семья — сбросить</button>
+</div>
+<p id="feedback" role="status" hidden></p>
+<ol id="stages" class="stages"></ol>
+</section>
+<section class="panel"><h2>Реквизит</h2><ul id="props" class="props"></ul></section>
+<section class="panel" id="reference"><h2>Материалы для ведущих</h2><div id="materials"></div></section>
+<footer><span id="offline" role="status"></span> <a href="./README.md">Инструкция по установке</a></footer>
+</main>
+</body>
+</html>
