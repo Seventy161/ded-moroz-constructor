@@ -59,7 +59,22 @@ function getProps() {
   return [...new Set(plan.flatMap(stage => stage.props))];
 }
 
+const riddleKit = {
+  short: 'Красные круги — 6 дисков.',
+  medium: 'Красные круги и синие треугольники — 10 дисков.',
+  full: 'Все 15 дисков, включая диски без знака.',
+};
+
+const riddleKitHint = node('p', null, 'meta');
+riddleKitHint.setAttribute('aria-live', 'polite');
+byId('riddleMode').closest('label').after(riddleKitHint);
+
+function riddleKitText() {
+  return riddleKit[settings.riddleMode] ?? riddleKit.short;
+}
+
 function updatePlan() {
+  riddleKitHint.textContent = 'Для печатного комплекта. ' + riddleKitText() + ' Две вступительные карточки уже входят в это число.';
   plan = buildPlan(settings);
   byId('stages').replaceChildren(...plan.map(stage => stageCard(stage,'li',true)));
   byId('props').replaceChildren(...getProps().map(prop => node('li',prop)));
@@ -206,6 +221,7 @@ function materialCard(key, inStage) {
   if (key === 'winter' || key === 'riddles') {
     const details = disclosure(key === 'winter' ? 'Загадка про зиму' : 'Загадки-обманки');
     if (key === 'riddles') {
+      details.append(node('p', 'Диски для этапа. ' + riddleKitText()));
       if (!inStage && settings.phrases) details.append(node('p','«'+quizCue+'»'));
       details.append(node('p','Не предупреждать детей о подвохе.'));
     }
